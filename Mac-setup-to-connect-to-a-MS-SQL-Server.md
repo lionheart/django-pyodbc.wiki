@@ -18,23 +18,9 @@ I'm using a Mac on Yosemite Version 10.10.1 trying to connect to a MS SQL Server
  1. Install **Homebrew** from [here][2] - this is a package manager for Mac OSX.  The article shows how to use another package manager 'MacPorts'.  For my instructions, they're with homebrew.  Basically homebrew has a folder 'cellar' that holds different versions of packages.  Instead of modifying your normal files, it instead points to these homebrew packages.
 
 
- 2. We need to install Pyodbc, but pyodbc uses iODBC drivers by default (which comes installed with mac), but many people have issues making it work. So, we're going to use an alternative called `unixodbc`, which we would install in the future. For now, we need to configure the pyodbc installation such that it works with unixodbc.
+ 2. We need to install Pyodbc:
 
-Go to PyPi and download pyodbc tarball and uncompress it. Then change these lines in `setup.py`:
-
-    elif sys.platform == 'darwin':
-            # OS/X now ships with iODBC.
-            settings['libraries'].append('iodbc')
-
-to:
-
-    elif sys.platform == 'darwin':
-            # OS/X now ships with iODBC.
-            settings['libraries'].append('odbc')
-
-and now run `python setup.py install`.
-
-This makes our pyodbc installation use unixodbc drivers by default. Perfect!
+    pip install pyodbc
 
 
  3. **Install FreeTDS** with `brew install freetds --with-unixodbc` (FreeTDS is the driver that sits between the Mac ODBC and MS SQL Server, [this][3] chart here shows which version of TDS you should be using based on your specific Microsoft Server version; e.g. tds protocol 7.2 for Microsoft SQL Server 2008).
