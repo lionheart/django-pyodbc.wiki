@@ -20,7 +20,7 @@ I'm using a Mac on Yosemite Version 10.10.1 trying to connect to a MS SQL Server
 
  2. We need to install Pyodbc:
 
-    pip install pyodbc
+      pip install pyodbc
 
 
  3. **Install FreeTDS** with `brew install freetds --with-unixodbc` (FreeTDS is the driver that sits between the Mac ODBC and MS SQL Server, [this][3] chart here shows which version of TDS you should be using based on your specific Microsoft Server version; e.g. tds protocol 7.2 for Microsoft SQL Server 2008).
