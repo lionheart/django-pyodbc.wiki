@@ -76,26 +76,26 @@ I'm using a Mac on Yosemite Version 10.10.1 trying to connect to a MS SQL Server
 
  10. **Verify unixODBC** installed correctly with: `isql MYSERVER MYUSER MYPASSWORD`.  If you get an error that you cannot connect, then add `-v` to check what the verbose output is and fix it.  Otherwise, you should see this:
 
-        +---------------------------------------+
-        | Connected!                            |
-        |                                       |
-        | sql-statement                         |
-        | help [tablename]                      |
-        | quit                                  |
-        |                                       |
-        +---------------------------------------+ 
-
+         +---------------------------------------+
+         | Connected!                            |
+         |                                       |
+         | sql-statement                         |
+         | help [tablename]                      |
+         | quit                                  |
+         |                                       |
+         +---------------------------------------+ 
 
  11. Now **verify pyodbc works** with a python program.  Run python in the shell or a .py file with this and you should get your query back:
 
-          import pyodbc
-          import pandas
-          import pandas.io.sql as psql
-          
-          cnxn = pyodbc.connect('DSN=MYSERVER;UID=MYUSER;PWD=MYPASSWORD')
-          cursor = cnxn.cursor()
-          sql = ("SELECT * FROM dbo.MYDATABASE")
-          df = psql.frame_query(sql, cnxn)
+         import pyodbc
+         import pandas
+         import pandas.io.sql as psql
+         
+         cnxn = pyodbc.connect('DSN=MYSERVER;UID=MYUSER;PWD=MYPASSWORD')
+         cursor = cnxn.cursor()
+         sql = ("SELECT * FROM dbo.MYDATABASE")
+         df = psql.frame_query(sql, cnxn)
+
 
 You can refer to the [documentation][4] of pyodbc to get more help after this.
 
