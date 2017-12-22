@@ -91,7 +91,7 @@ I'm using a Mac on Yosemite Version 10.10.1 trying to connect to a MS SQL Server
         import pyodbc
         import pandas
         import pandas.io.sql as psql
-
+        
         cnxn = pyodbc.connect('DSN=MYSERVER;UID=MYUSER;PWD=MYPASSWORD')
         cursor = cnxn.cursor()
         sql = ("SELECT * FROM dbo.MYDATABASE")
